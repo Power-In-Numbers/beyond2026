@@ -1,0 +1,74 @@
+import type { WorkspaceModel } from "react-resizable-panels";
+import type { TabData } from './tabs/TabData'
+import { commandTab, makeChatRoom, makeCharacterDBTab, playersTab , makeOOCChatRoom} from './tabs/TabData'
+export const initialModel: WorkspaceModel<TabData> = {
+	version: 1,
+	root: {
+		type: "split",
+		id: "root",
+		orientation: "horizontal",
+		children: [
+			{
+				type: "tabset",
+				id: "sidebar",
+				minWidth:"20vh",
+				maxWidth:"25vh",
+				size: 25,
+				tabs: [
+					{
+						id: "chars",
+						title: "Characters",
+						data: makeCharacterDBTab(),
+						disableClose: true
+					},
+					{
+						id: "players",
+						title: "Players Online",
+						data: playersTab,
+						disableClose: true
+					},
+					{
+						id: "commands",
+						title: "Commands",
+						data: commandTab,
+						disableClose: true
+					}
+				]
+			},
+			{
+				type: "split",
+				id: "main",
+				orientation: "vertical",
+				
+				size: 75,
+				children: [
+
+					{
+						type: "tabset",
+						id: "rooms",
+						size: 65,
+						tabs: [
+							{ 
+								id: "counter",
+								title: "Generic Room",
+								data: makeChatRoom("Generic Room")
+							} 
+							]
+					},
+					{
+						type: "tabset",
+						id: "bottom",
+						size: 35,
+						tabs: [
+							{ 
+								id: "scratchpad",
+								title: "OOC",
+								data: makeOOCChatRoom()
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+};

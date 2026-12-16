@@ -1,0 +1,131 @@
+.background_div {
+  background-color: black;
+}
+
+.screen_size {
+  width:100%;
+  height:100vh;
+}
+
+.fill_size {
+  width: 100%;
+  height: 100%;
+}
+
+.separator {
+  border-radius: 1em;
+  border: 1em;
+}
+
+.separator-horizontal {
+  background-color: grey;
+  width:5px;
+}
+
+.separator-vertical {
+  background-color: grey;
+  height:5px;
+}
+
+[data-separator] {
+  background-color: gray;
+  transition: background-color 0.15s ease;
+  border-radius: 30px;
+}
+
+[data-separator="hover"] {
+  background-color: lightgray;
+}
+
+[data-separator="active"] {
+  background-color: white;
+}
+
+[data-separator="disabled"] {
+  opacity: 0.4;
+}
+
+
+.drag-handle {
+  background-color: grey;
+}
+
+.split {
+  background-color: black;
+}
+.tabset {
+  background-color: rgb(0, 0, 0);
+}
+.tabset-header {
+
+}
+
+.tab-close {
+  background: transparent;
+  color: gray;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-close:hover {
+  background: #555 !important;
+  color: white !important;
+}
+
+.custom-tab {
+  display: inline-flex;
+  justify-content: center;
+  border-radius: 15px 15px 0 0;
+  background-color: rgb(54, 52, 52);
+  padding-left:2px;
+  padding-top:2px;
+}
+
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1px;
+}
+
+
+.vertical {
+  gap:0;
+  padding:0;
+  background-color: black;
+  width:100%;
+  justify-content: center;
+  border-radius: 0;
+  padding:0;
+  background-color: black;
+}
+.vertical:hover {
+  background-color: white;
+  cursor:pointer;
+}
+
+.selected {
+  background-color: lightgray;
+}
+
+/* Sidebar tab header */
+[data-testid="_r_0_:sidebar"] .tabset-header {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar tab list */
+[data-testid="_r_0_:sidebar"] .tabset-header .tab-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Individual tabs */
+[data-testid="_r_0_:sidebar"] .tabset-header .custom-tab {
+    width: 100%;
+}
