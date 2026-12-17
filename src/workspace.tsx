@@ -19,19 +19,22 @@ export const initialModel: WorkspaceModel<TabData> = {
 						id: "chars",
 						title: "Characters",
 						data: makeCharacterDBTab(),
-						disableClose: true
+						disableClose: true,
+						disableDrag: true,
 					},
 					{
 						id: "players",
 						title: "Players Online",
 						data: playersTab,
-						disableClose: true
+						disableClose: true,
+						disableDrag: true,
 					},
 					{
 						id: "commands",
 						title: "Commands",
 						data: commandTab,
-						disableClose: true
+						disableClose: true,
+						disableDrag: true,
 					}
 				]
 			},

@@ -1,6 +1,7 @@
 
+
 export type TabData = { 
-	kind: "commands" | "chatroom" | "database" | "character" | "charactersheet" | "players";
+	kind: "commands" | "chatroom" | "database" | "character" | "charactersheet" | "players" | "dataentry";
 	orientation: "vertical" | "horizontal"
 	title?: string;
 	icon?: string;

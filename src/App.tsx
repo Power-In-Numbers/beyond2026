@@ -1,73 +1,188 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from "react";
 import type { TabNode, TabRenderProps, WorkspaceModel } from "react-resizable-panels";
-import { Separator, Workspace, TabCloseButton } from "react-resizable-panels"
+import { Separator, Workspace, TabCloseButton, useParentWorkspace, useWorkspaceRef, useParentTabState, useParentTab } from "react-resizable-panels"
 import type { TabData } from './tabs/TabData.tsx'
 import './App.css'
 import { initialModel } from './workspace.tsx'
 function App() {
-  var tabSelected = "commands"
-  return (
-    <>
-      <div className='background_div screen_size'>
-        <Workspace className="fill_size"
-          classNames={{
-            split: "split",
-            tabset: "tabset",
-            header: "tabset-header",
-            tabList: "tab-list",
-            // tab: "tab",
-            tabPanels: "tab-panels",
-          }}
-          defaultModel={initialModel}
-          tabPlacement="top"
-          renderSeparator={(orientation) => (
-            <Separator className={`separator separator-${orientation}`} />
-          )}
-          renderTab={(tab, props) => renderTab(tab, props, tabSelected)}
-          renderTabContent={() => <TabContent  />}
-          renderTabsetToolbar={() => <TabToolBar></TabToolBar>}
-          styles={{
-            split: { gap: 3 },
-            tabContent: { height: "100%" },
-          }}
-        />
-      </div>
-    </>
-  )
+	return (
+		<>
+			<div className='background_div screen_size'>
+				<Workspace className="fill_size"
+					classNames={{
+						split: "split",
+						tabset: "tabset",
+						header: "tabset-header",
+						tabList: "tab-list",
+						// tab: "tab",
+						tabPanels: "tab-panels",
+					}}
+					defaultModel={initialModel}
+					tabPlacement="top"
+					renderSeparator={(orientation) => (
+						<Separator className={`separator separator-${orientation}`} />
+					)}
+					renderTab={(tab, props) => renderTab(tab, props)}
+					renderTabContent={(tab) => TabContent(tab.data.kind.toString())}
+					renderTabsetToolbar={() => <TabToolBar></TabToolBar>}
+					styles={{
+						split: { gap: 3 },
+						tabContent: { height: "100%" },
+					}}
+				/>
+			</div>
+		</>
+	)
 }
 
 function saveModel(model: WorkspaceModel) {
 
 }
 
+
 function TabToolBar() {
-  return <></>
+	return <></>
 }
 
-function renderTab(tab: TabNode<TabData>, props: TabRenderProps, selectedTab: String) {
-  return (
-    <div
-      {...props}
-      className={`custom-tab ${tab.data.orientation ?? ""} ${selectedTab == tab.data.title ? "selected" : ""}`}
-      style={{ ...props.style }}
-    >
-      <span>{tab.title}</span>
-      <TabCloseButton className="tab-close">
-        x
-      </TabCloseButton>
-    </div>
-  );
+
+
+function renderTab(tab: TabNode<TabData>, props: TabRenderProps,) {
+	const isSelected = useParentTab()?.isSelected;
+	return (
+		<div
+			{...props}
+			className={`custom-tab ${tab.data.orientation ?? ""}`}
+			style={{ ...props.style }}
+		>
+			<span>{tab.title}</span>
+			<TabCloseButton className="tab-close">
+				x
+			</TabCloseButton>
+		</div>
+	);
 }
 
-function TabContent() {
-  return <>
-    <div>
-      <p>
-        bleh
-        <button>hhh</button>
-      </p>
-    </div>
-  </>
+function TabContent(tab_in_question: string) {
+	switch (tab_in_question) {
+		case "character":
+			return generateCharacterDBContent()
+		case "chatroom":
+			return <div>this a chatroom tab</div>
+		case "database":
+			return <div>this the database tab</div>
+		case "dataentry":
+			return <div>this a database entry tab</div>
+		case "charactersheet":
+			return <div>this character sheet tab</div>
+		case "players":
+			return generatePlayerContent()
+		case "commands":
+			return generateCommandsContent()
+		default:
+			return <div></div>
+	}
+
+}
+/* 
+whoa this will be fun when we get to netowrking wont it be
+*/
+function generateCharacterDBContent() {
+	const dud_list = [
+		{
+			"character_name": "gojo",
+			"image": './images/example.png',
+		}
+	]
+	return <div className="sidebar-container">
+		<ul className="unformatted-ui">
+			{dud_list.map((character) => (
+				<li key={character.character_name} className="unformatted-li" style={
+					{
+
+					}
+				}>
+					<img src={character.image}></img>
+					<button className="sidebar-button">{character.character_name}
+						
+					</button>
+				</li>
+			))}
+		</ul>
+	</div>
+}
+
+
+function generatePlayerContent() {
+	const dud_list = [
+		{
+			"name": "maya",
+			"image": './images/example.png',
+			"preffered_color": "purple",
+		},
+		{
+			"name": "maya alter",
+			"image": './images/example1.png',
+			"preffered_color": "red",
+		},
+		{
+			"name": "nega maya",
+			"image": './images/example2.png',
+			"preffered_color": "white",
+		},
+		{
+			"name": "giga ultra maya",
+			"image": './images/example3.png',
+			"preffered_color": "blue",
+		},
+	]
+
+	return <div className="sidebar-container">
+		<ul className="unformatted-ui">
+			{dud_list.map((player) => (
+				<li key={player.name} className="unformatted-li" style={
+					{
+						color: player.preffered_color
+					}
+				}>
+					<img src={player.image}></img><button className="sidebar-button">{player.name}</button>
+				</li>
+			))}
+		</ul>
+	</div>
+}
+
+function generateCommandsContent() {
+	const list_of_options = [
+		"Enter Checkbox OFF",
+		"Menu Buttons OFF",
+		"Compact Characters OFF",
+		"Listed Icons OFF",
+		"IC/OOC Icons ON",
+		"Set Text Color",
+		"Open Logs",
+		"Open Database",
+		"Open Character Database",
+		"Narrate",
+		"Set Notifications",
+		"Set Rooms",
+		"Show Rules",
+		"Show MOTD",
+		"Show World Info",
+		"Show Default Profile",
+		"Show Charlist Stats",
+		"Create Dice"
+	];
+	return (
+		<div className="sidebar-container" >
+			<ul className="unformatted-ui">
+				{list_of_options.map((option) => (
+					<li key={option} className="unformatted-li ">
+						<button className="sidebar-button">{option}</button>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
 }
 
 export default App
