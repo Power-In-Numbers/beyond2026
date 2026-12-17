@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { TabNode, TabRenderProps, WorkspaceModel } from "react-resizable-panels";
 import { Separator, Workspace, TabCloseButton, useParentWorkspace, useWorkspaceRef, useParentTabState, useParentTab } from "react-resizable-panels"
 import type { TabData } from './tabs/TabData.tsx'
@@ -22,8 +22,14 @@ function App() {
 					renderSeparator={(orientation) => (
 						<Separator className={`separator separator-${orientation}`} />
 					)}
-					renderTab={(tab, props) => renderTab(tab, props)}
-					renderTabContent={(tab) => TabContent(tab.data.kind.toString())}
+					renderTab={(tab, props) => (
+						<CustomTab tab={tab} props={props} />
+					)}
+					renderTabContent={(tab) => (
+						<div key={tab.id} className="tab-content">
+							{TabContent(tab.data.kind)}
+						</div>
+					)}
 					renderTabsetToolbar={() => <TabToolBar></TabToolBar>}
 					styles={{
 						split: { gap: 3 },
@@ -35,6 +41,9 @@ function App() {
 	)
 }
 
+
+
+
 function saveModel(model: WorkspaceModel) {
 
 }
@@ -45,9 +54,14 @@ function TabToolBar() {
 }
 
 
-
-function renderTab(tab: TabNode<TabData>, props: TabRenderProps,) {
-	const isSelected = useParentTab()?.isSelected;
+function CustomTab({
+	tab, props,
+}: {
+	tab: TabNode<TabData>;
+	props: TabRenderProps;
+}) {
+	const parentTab = useParentTab();
+	const tabsetId = parentTab?.getTabsetId() ?? null
 	return (
 		<div
 			{...props}
@@ -63,26 +77,37 @@ function renderTab(tab: TabNode<TabData>, props: TabRenderProps,) {
 }
 
 function TabContent(tab_in_question: string) {
+	let content;
+	console.log(tab_in_question)
 	switch (tab_in_question) {
 		case "character":
-			return generateCharacterDBContent()
+			content = generateCharacterDBContent();
+			break;
 		case "chatroom":
-			return <div>this a chatroom tab</div>
+			content =  <div>this a chatroom tab</div>;
+			break;
 		case "database":
-			return <div>this the database tab</div>
+			content = <div>this the database tab</div>;
+			break;
 		case "dataentry":
-			return <div>this a database entry tab</div>
+			content = <div>this a database entry tab</div>;
+			break;
 		case "charactersheet":
-			return <div>this character sheet tab</div>
+			content = <div>this character sheet tab</div>;
+			break;
 		case "players":
-			return generatePlayerContent()
+			content = generatePlayerContent();
+			break;
 		case "commands":
-			return generateCommandsContent()
+			content = generateCommandsContent();
+			break;
 		default:
-			return <div></div>
+			content = <div />;
 	}
-
+		console.log(content)
+		return <div className="tab-content">{content}</div>;
 }
+
 /* 
 whoa this will be fun when we get to netowrking wont it be
 */
@@ -103,7 +128,7 @@ function generateCharacterDBContent() {
 				}>
 					<img src={character.image}></img>
 					<button className="sidebar-button">{character.character_name}
-						
+
 					</button>
 				</li>
 			))}
