@@ -1,11 +1,48 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import React, { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { TabNode, TabRenderProps, WorkspaceModel } from "react-resizable-panels";
 import { Separator, Workspace, TabCloseButton, useParentWorkspace, useWorkspaceRef, useParentTabState, useParentTab } from "react-resizable-panels"
 import type { TabData } from './tabs/TabData.tsx'
 import './App.css'
 import { initialModel } from './workspace.tsx'
+import type { ContextMenuItem, ContextMenuProps } from './tabs/CharacterContextMenu.tsx'
+import { ContextMenu } from './tabs/CharacterContextMenu.tsx'
 
 function App() {
+	const itemClickHandler = (item: ContextMenuItem) => {
+		alert(item.caption);
+	};
+
+	function openTabsetMenu(s: string, e: React.MouseEvent<HTMLDivElement>) {
+		return <>
+			<ContextMenu
+				id="character-context-menu"
+				onItemClicked={itemClickHandler}
+				items={[
+					{
+						id: 'make-new-char',
+						caption: 'make entry'
+					},
+					{
+						id: 'make-new-char',
+						caption: 'make group'
+					},
+				]}
+			> </ContextMenu>
+		</>
+	}
+
+	function onContextMenu(event: React.MouseEvent<HTMLDivElement>) {
+		const header = (event.target as Element).closest("[data-tabset-header]");
+		const tabset = (event.target as Element).closest("[data-tabset-id]");
+
+		console.log(((event.target as Element).parentNode as Element)?.closest("[data-tabset-id]"))
+		if (tabset && tabset.closest("[data-workspace]") === event.currentTarget) {
+			event.preventDefault();
+			openTabsetMenu(tabset.getAttribute("data-tabset-id")!, event);
+		}
+	}
+
+
 	return (
 		<>
 			<div className='background_div screen_size'>
@@ -18,6 +55,7 @@ function App() {
 						// tab: "tab",
 						tabPanels: "tab-panels",
 					}}
+					onContextMenu={onContextMenu}
 					defaultModel={initialModel}
 					tabPlacement="top"
 					renderSeparator={(orientation) => (
@@ -27,8 +65,8 @@ function App() {
 						<CustomTab tab={tab} props={props} />
 					)}
 					renderTabContent={(tab) => (
-						<div key={tab.id} className="tab-content">
-							{TabContent(tab.data.kind)}
+						<div key={tab.id} className="tab-content" onContextMenu={onContextMenu}>
+							{TabContent(tab.data.kind, itemClickHandler)}
 						</div>
 					)}
 					renderTabsetToolbar={() => <TabToolBar></TabToolBar>}
@@ -56,7 +94,7 @@ function TabToolBar() {
 
 
 function CustomTab({
-	tab, props,
+	tab, props
 }: {
 	tab: TabNode<TabData>;
 	props: TabRenderProps;
@@ -77,15 +115,15 @@ function CustomTab({
 	);
 }
 
-function TabContent(tab_in_question: string) {
+function TabContent(tab_in_question: string, clickHandler: (item: ContextMenuItem) => void) {
 	let content;
 	console.log(tab_in_question)
 	switch (tab_in_question) {
 		case "character":
-			content = generateCharacterDBContent();
+			content = generateCharacterDBContent(clickHandler);
 			break;
 		case "chatroom":
-			content =  <div>this a chatroom tab</div>;
+			content = <div>this a chatroom tab</div>;
 			break;
 		case "database":
 			content = <div>this the database tab</div>;
@@ -105,36 +143,40 @@ function TabContent(tab_in_question: string) {
 		default:
 			content = <div />;
 	}
-		console.log(content)
-		return <div className="tab-content">{content}</div>;
+	return <div className="tab-content">{content}</div>;
 }
 
 /* 
 whoa this will be fun when we get to netowrking wont it be
 */
-function generateCharacterDBContent() {
+function generateCharacterDBContent(clickHandler: (item: ContextMenuItem) => void) {
 	const dud_list = [
 		{
 			"character_name": "gojo",
 			"image": './images/example.png',
 		}
 	]
+
+	const p = useParentTab()?.getTabsetId()
+
 	return <div className="sidebar-container">
+
 		<ul className="unformatted-ui">
 			{dud_list.map((character) => (
 				<li key={character.character_name} className="unformatted-li" style={
 					{
-						
+
 					}
 				}><div className="imageAndTextListEntry">
-					<img src={character.image}></img>
-					<button className="sidebar-button">{character.character_name}</button>
+						<img src={character.image}></img>
+						<button className="sidebar-button">{character.character_name}</button>
 					</div>
 				</li>
 
 			))}
 		</ul>
 	</div>
+
 }
 
 

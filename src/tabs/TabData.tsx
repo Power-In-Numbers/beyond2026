@@ -1,3 +1,33 @@
+import type { TabsetNode } from "react-resizable-panels";
+import { ContextMenu, type ContextMenuItem } from "./CharacterContextMenu";
+import type { ReactElement } from "react";
+const itemClickHandler = (item:ContextMenuItem) => {
+		alert(item.caption);
+	};
+
+function foo(): ReactElement {
+	return <>
+		<ContextMenu
+			id="character-context-menu"
+			onItemClicked={itemClickHandler}
+			items = {[
+				{
+					id: 'make-new-char',
+					caption: 'make entry'
+				},
+				{
+					id: 'make-new-char',
+					caption: 'make group'
+				},
+			]}
+		>
+			</ContextMenu>
+	</>
+}
+
+export type TabSetData = {
+	data?: ReactElement;
+}
 
 
 export type TabData = { 

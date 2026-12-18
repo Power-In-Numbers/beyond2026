@@ -108,6 +108,7 @@
   border: white 10px;
 }
 
+
 .tab-close {
   background: transparent;
   color: gray;
@@ -211,6 +212,7 @@
 .sidebar-container {
   container-type:inline-size ;
   width:100%;
+  height:100%;
   transition: all 0.5s ease-out allow-discrete;
 }
 .sidebar-container .sidebar-button {
