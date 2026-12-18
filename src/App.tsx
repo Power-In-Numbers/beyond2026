@@ -4,6 +4,7 @@ import { Separator, Workspace, TabCloseButton, useParentWorkspace, useWorkspaceR
 import type { TabData } from './tabs/TabData.tsx'
 import './App.css'
 import { initialModel } from './workspace.tsx'
+
 function App() {
 	return (
 		<>
@@ -123,14 +124,14 @@ function generateCharacterDBContent() {
 			{dud_list.map((character) => (
 				<li key={character.character_name} className="unformatted-li" style={
 					{
-
+						
 					}
-				}>
+				}><div className="imageAndTextListEntry">
 					<img src={character.image}></img>
-					<button className="sidebar-button">{character.character_name}
-
-					</button>
+					<button className="sidebar-button">{character.character_name}</button>
+					</div>
 				</li>
+
 			))}
 		</ul>
 	</div>
@@ -169,7 +170,7 @@ function generatePlayerContent() {
 						color: player.preffered_color
 					}
 				}>
-					<img src={player.image}></img><button className="sidebar-button">{player.name}</button>
+					<div className="imageAndTextListEntry"><img src={player.image}></img><button className="sidebar-button">{player.name}</button></div>
 				</li>
 			))}
 		</ul>

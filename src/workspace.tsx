@@ -13,6 +13,7 @@ export const initialModel: WorkspaceModel<TabData> = {
 				id: "sidebar",
 				minWidth:"20vh",
 				maxWidth:"25vh",
+				disableDrag:true,
 				size: 25,
 				tabs: [
 					{
@@ -62,6 +63,7 @@ export const initialModel: WorkspaceModel<TabData> = {
 						type: "tabset",
 						id: "bottom",
 						size: 35,
+						
 						tabs: [
 							{ 
 								id: "scratchpad",
