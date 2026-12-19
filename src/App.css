@@ -100,13 +100,46 @@
 .split {
   background-color: black;
 }
+
 .tabset {
-  background-color: rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background-color: black;
+}
+
+.tabset-header {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.tab-panels {
+    flex: 1 0 auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+.tab-panels [data-tab-content] {
+    height: 100% !important;
+}
+
+.tab-content {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.tabset::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
 }
 .tabset-header {
   width: 100%;
   border: white 10px;
 }
+
+
 
 
 .tab-close {
@@ -178,6 +211,14 @@
 
 [data-testid="_r_0_:sidebar"] .tabset-header .custom-tab {
     width: 100%;
+}
+
+.contextMenu {
+    position: fixed;
+    z-index: 99999;
+    list-style: none;
+    margin: 0;
+    padding: 5px;
 }
 
 .custom-tab[data-tab-selected="true"] {
@@ -260,11 +301,6 @@
   color: lightblue;
   border-style: none;
   cursor: pointer;
-}
-
-
-.tab-content {
-    animation: fadeIn 300ms ease;
 }
 
 @keyframes fadeIn {

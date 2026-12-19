@@ -1,45 +1,78 @@
-import React, { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import React, { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { TabNode, TabRenderProps, WorkspaceModel } from "react-resizable-panels";
 import { Separator, Workspace, TabCloseButton, useParentWorkspace, useWorkspaceRef, useParentTabState, useParentTab } from "react-resizable-panels"
 import type { TabData } from './tabs/TabData.tsx'
 import './App.css'
 import { initialModel } from './workspace.tsx'
-import type { ContextMenuItem, ContextMenuProps } from './tabs/CharacterContextMenu.tsx'
-import { ContextMenu } from './tabs/CharacterContextMenu.tsx'
+import type { ContextMenuItem, ContextMenuProps } from './tabs/ContextMenu.tsx'
+import { ContextMenu } from './tabs/ContextMenu.tsx'
+import { characterContextMenu, charDatabaseContextMenu, playerContextMenu } from "./contextMenuTypes/contextMenuTypes.tsx";
+import { createPortal } from "react-dom";
+
+
+type MenuState = {
+	x: number;
+	y: number;
+	items: ContextMenuItem[];
+} | null;
+
+type OpenContextMenu = (
+	event: React.MouseEvent,
+	items: ContextMenuItem[]
+) => void;
+
+type CharEntryInfo = {
+	character_name: string,
+	image: string
+}
+
 
 function App() {
+
 	const itemClickHandler = (item: ContextMenuItem) => {
 		alert(item.caption);
 	};
 
-	function openTabsetMenu(s: string, e: React.MouseEvent<HTMLDivElement>) {
-		return <>
-			<ContextMenu
-				id="character-context-menu"
-				onItemClicked={itemClickHandler}
-				items={[
-					{
-						id: 'make-new-char',
-						caption: 'make entry'
-					},
-					{
-						id: 'make-new-char',
-						caption: 'make group'
-					},
-				]}
-			> </ContextMenu>
-		</>
-	}
+	const [menu, setMenu] = useState<MenuState>(null);
 
-	function onContextMenu(event: React.MouseEvent<HTMLDivElement>) {
-		const header = (event.target as Element).closest("[data-tabset-header]");
-		const tabset = (event.target as Element).closest("[data-tabset-id]");
+	function handleContextMenu(
+		event: React.MouseEvent,
+		items: ContextMenuItem[]
+	) {
+		event.preventDefault();
 
-		console.log(((event.target as Element).parentNode as Element)?.closest("[data-tabset-id]"))
-		if (tabset && tabset.closest("[data-workspace]") === event.currentTarget) {
-			event.preventDefault();
-			openTabsetMenu(tabset.getAttribute("data-tabset-id")!, event);
+		setMenu({
+			x: event.clientX,
+			y: event.clientY,
+			items
+		});
+}
+
+
+	function handleTabContextMenu(
+		event: React.MouseEvent,
+		tab: TabNode<TabData> | undefined = undefined
+	) {
+		const target = event.target as HTMLElement;
+		const character = target.closest("[data-character-id]");
+		event.preventDefault();
+		/* swap with swith later */
+		if(character) {
+			handleContextMenu(event, characterContextMenu);
+			return;
 		}
+
+		switch (tab?.data.kind) {
+			case "character":
+				handleContextMenu(event, charDatabaseContextMenu)
+				break;
+			case "players":
+				handleContextMenu(event, playerContextMenu);
+				break;
+			default:
+				break;
+		}
+
 	}
 
 
@@ -55,19 +88,26 @@ function App() {
 						// tab: "tab",
 						tabPanels: "tab-panels",
 					}}
-					onContextMenu={onContextMenu}
 					defaultModel={initialModel}
 					tabPlacement="top"
 					renderSeparator={(orientation) => (
 						<Separator className={`separator separator-${orientation}`} />
 					)}
 					renderTab={(tab, props) => (
-						<CustomTab tab={tab} props={props} />
+						<CustomTab tab={tab} props={props} handleContext={handleContextMenu} />
 					)}
 					renderTabContent={(tab) => (
-						<div key={tab.id} className="tab-content" onContextMenu={onContextMenu}>
-							{TabContent(tab.data.kind, itemClickHandler)}
-						</div>
+						<div
+							key={tab.id}
+							className="tab-content"
+							onContextMenu={(e) => {
+								// Delegate to the appropriate context menu logic
+								handleTabContextMenu(e, tab);
+							}}
+						>
+							<TabContent tab={tab} contextMenu={handleContextMenu}>
+
+							</TabContent> </div>
 					)}
 					renderTabsetToolbar={() => <TabToolBar></TabToolBar>}
 					styles={{
@@ -75,17 +115,22 @@ function App() {
 						tabContent: { height: "100%" },
 					}}
 				/>
+				{createPortal(
+					menu && (
+						<ContextMenu
+							position={{ x: menu.x, y: menu.y }}
+							items={menu.items}
+							onItemClicked={itemClickHandler}
+							onClose={() => setMenu(null)}
+						/>
+					),
+					document.body
+				)}
 			</div>
 		</>
 	)
 }
 
-
-
-
-function saveModel(model: WorkspaceModel) {
-
-}
 
 
 function TabToolBar() {
@@ -94,13 +139,14 @@ function TabToolBar() {
 
 
 function CustomTab({
-	tab, props
+	tab,
+	props,
+	handleContext
 }: {
 	tab: TabNode<TabData>;
 	props: TabRenderProps;
+	handleContext: OpenContextMenu;
 }) {
-	const parentTab = useParentTab();
-	const tabsetId = parentTab?.getTabsetId() ?? null
 	return (
 		<div
 			{...props}
@@ -115,72 +161,86 @@ function CustomTab({
 	);
 }
 
-function TabContent(tab_in_question: string, clickHandler: (item: ContextMenuItem) => void) {
+function TabContent({
+	tab, contextMenu }: {
+		tab: TabNode<TabData>; contextMenu: OpenContextMenu;
+	}) {
 	let content;
-	console.log(tab_in_question)
+	let tab_in_question = tab.data.kind
 	switch (tab_in_question) {
 		case "character":
-			content = generateCharacterDBContent(clickHandler);
-			break;
+			return <>
+				<CharacterDatabase />
+			</>;
 		case "chatroom":
-			content = <div>this a chatroom tab</div>;
-			break;
+			return <div>this a chatroom tab</div>;
+
 		case "database":
-			content = <div>this the database tab</div>;
-			break;
+			return <div>this the database tab</div>;
+
 		case "dataentry":
-			content = <div>this a database entry tab</div>;
-			break;
+			return <div>this a database entry tab</div>;
+
 		case "charactersheet":
-			content = <div>this character sheet tab</div>;
-			break;
+			return <div>this character sheet tab</div>;
+
 		case "players":
-			content = generatePlayerContent();
-			break;
+			return generatePlayerContent(contextMenu);
+
 		case "commands":
-			content = generateCommandsContent();
-			break;
+			return generateCommandsContent(contextMenu);
+
 		default:
-			content = <div />;
+			return <div />;
 	}
-	return <div className="tab-content">{content}</div>;
 }
 
 /* 
 whoa this will be fun when we get to netowrking wont it be
 */
-function generateCharacterDBContent(clickHandler: (item: ContextMenuItem) => void) {
+
+
+function CharacterDatabase() {
 	const dud_list = [
 		{
 			"character_name": "gojo",
 			"image": './images/example.png',
+		},
+		{
+			"character_name": "goku",
+			"image": './images/example1.png',
 		}
 	]
+	return (
+		<>
+			<div className="charDB tab-content">
+				{dud_list.map((character) => (
+					<CharacterEntry key={character.character_name} id={character.character_name} char={character}>
 
-	const p = useParentTab()?.getTabsetId()
+					</CharacterEntry>
+				))}
+			</div>
+		</>
+	)
+}
 
-	return <div className="sidebar-container">
-
-		<ul className="unformatted-ui">
-			{dud_list.map((character) => (
-				<li key={character.character_name} className="unformatted-li" style={
-					{
-
-					}
-				}><div className="imageAndTextListEntry">
-						<img src={character.image}></img>
-						<button className="sidebar-button">{character.character_name}</button>
-					</div>
-				</li>
-
-			))}
-		</ul>
-	</div>
-
+function CharacterEntry({
+	id,
+	char
+}: {
+	id: string,
+	char: CharEntryInfo
+}) {
+	return <li className="unformatted-li" data-character-id={id}>
+		<div className="imageAndTextListEntry">
+			<img src={char.image}></img>
+			<button className="sidebar-button">{char.character_name}</button>
+		</div>
+	</li>
 }
 
 
-function generatePlayerContent() {
+function generatePlayerContent(handleContextMenu: OpenContextMenu) {
 	const dud_list = [
 		{
 			"name": "maya",
@@ -219,7 +279,7 @@ function generatePlayerContent() {
 	</div>
 }
 
-function generateCommandsContent() {
+function generateCommandsContent(handleContextMenu: OpenContextMenu) {
 	const list_of_options = [
 		"Enter Checkbox OFF",
 		"Menu Buttons OFF",
