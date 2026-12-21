@@ -1,6 +1,6 @@
 import type { WorkspaceModel } from "react-resizable-panels";
-import type { TabData } from './tabs/TabData'
-import { commandTab, makeChatRoom, makeCharacterDBTab, playersTab , makeOOCChatRoom} from './tabs/TabData'
+import type { TabData } from './types/TabData'
+import { commandTab, makeChatRoom, makeCharacterDBTab, playersTab , makeOOC} from './types/TabData'
 export const initialModel: WorkspaceModel<TabData> = {
 	version: 1,
 	root: {
@@ -66,9 +66,9 @@ export const initialModel: WorkspaceModel<TabData> = {
 						
 						tabs: [
 							{ 
-								id: "scratchpad",
+								id: "OOC",
 								title: "OOC",
-								data: makeOOCChatRoom()
+								data: makeOOC()
 							}
 						]
 					}

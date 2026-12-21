@@ -45,6 +45,143 @@
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }}
 
+.panel-root {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.panel-group {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Left panel */
+.ooc-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ooc-logs {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-y: auto;
+}
+
+.ooc-input-container {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 4px;
+}
+
+.ooc-input-container input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Right panel */
+.message-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.message-content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.message-input {
+    width: auto;
+    height: 100%;
+    box-sizing: border-box;
+
+    resize: none;
+    text-align: left;
+    padding: 8px;
+
+    display: block;
+}
+
+
+html {
+  overflow:hidden;
+  width:100%;
+  height:100%;
+}
+
+/* .force_fill_size {
+  min-width: 100%;
+  min-height: 100%;
+} */
+
+.panel-separator {
+  width:5px;
+  gap: 3;
+  background: #6b6375;
+}
+.force_fill_size {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.vertical-flex {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.ooc-logs {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    background-color: #aa3bff;
+}
+
+.message-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.ooc-input-container {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+}
+
+.ooc-input-container input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+
+
 .background_div {
   background-color: black;
 }
@@ -52,6 +189,7 @@
 .screen_size {
   width:100%;
   height:100vh;
+  overflow:hidden;
 }
 
 .fill_size {
@@ -126,8 +264,8 @@
 
 .tab-content {
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    min-height: 0;
+    height: 100%;
     box-sizing: border-box;
 }
 

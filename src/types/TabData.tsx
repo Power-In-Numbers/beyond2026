@@ -1,5 +1,5 @@
 import type { TabsetNode } from "react-resizable-panels";
-import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
+import { ContextMenu, type ContextMenuItem } from "../components/contextmenu/ContextMenu";
 import type { ReactElement } from "react";
 const itemClickHandler = (item:ContextMenuItem) => {
 		alert(item.caption);
@@ -11,7 +11,7 @@ export type TabSetData = {
 
 
 export type TabData = { 
-	kind: "commands" | "chatroom" | "database" | "character" | "charactersheet" | "players" | "dataentry";
+	kind: "commands" | "chatroom" | "database" | "character" | "charactersheet" | "players" | "dataentry" | "OOCTab";
 	orientation: "vertical" | "horizontal"
 	title?: string;
 	icon?: string;
@@ -34,10 +34,10 @@ export function makeChatRoom(chatRoomName: string) {
 	return chatRoom
 }
 
-export function makeOOCChatRoom(): TabData {
+export function makeOOC(): TabData {
 	return { 
 		orientation: "horizontal",
-		kind: "chatroom",
+		kind: "OOCTab",
 		title: "OOC",
 		icon: "",
 	}

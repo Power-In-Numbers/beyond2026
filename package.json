@@ -12,7 +12,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-resizable-panels": "^4.27.4"
+    "react-resizable-panels": "^4.27.4",
+    "ts-md5": "^2.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.29.19",
