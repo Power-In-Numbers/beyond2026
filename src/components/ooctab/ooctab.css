@@ -1,0 +1,41 @@
+
+.panel-root {
+
+}
+
+.panel-group {
+
+}
+
+.ooc-panel {
+
+}
+
+.ooc-logs {
+
+}
+
+.ooc-input-container {
+
+}
+
+.ooc-input-container input {
+
+}
+
+
+[data-panel] {
+	background-color: green;
+	height: 100%;
+	overflow:hidden !important;
+	min-height:100vh;
+}
+
+[data-panel]  {
+	overflow:hidden !important;
+}
+
+[data-group] {
+	background-color: blue;
+}
+

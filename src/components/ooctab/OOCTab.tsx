@@ -1,20 +1,32 @@
 import { Group, Panel, Separator } from "react-resizable-panels";
 import type { OpenContextMenu } from "../../types/ContextMenu";
-import raw from '../src/testing/foo.txt?raw';
+import raw from '../../testing/foo.txt?raw';
+import './ooctab.css'
 export function OOCTab(
 	handleContextMenu
  : {
 	handleContextMenu: OpenContextMenu
 }) {
 	return (
-		<div className="panel-root">
+		<Group orientation="horizontal">
+			<Panel />
+
+			<Separator />
+
+			<Panel />
+		</Group>
+	);
+	
+}
+
+
+
+/* 		
 			<Group
-				orientation="horizontal"
-				className="panel-group"
-			>
-				<Panel defaultSize="75%" minSize="25%">
-					<div className="ooc-panel">
-						<div className="ooc-logs">
+				orientation="horizontal" className="fih">
+				<Panel defaultSize="75%" minSize="25%" style={{ overflow: "hidden" }}>
+					<div className="ooc-panel" style={{ overflow: "auto" }}>
+						<div className="ooc-logs" style={{ overflow: "auto" }}>
 							{raw}
 						</div>
 
@@ -28,7 +40,7 @@ export function OOCTab(
 					</div>
 				</Panel>
 
-				<Separator className="panel-separator" />
+				<Separator/>
 
 				<Panel defaultSize="25%" minSize="15%">
 					<div className="message-panel">
@@ -41,7 +53,4 @@ export function OOCTab(
 					</div>
 				</Panel>
 			</Group>
-		</div>
-	);
-	
-}
+*/

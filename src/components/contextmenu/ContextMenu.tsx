@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import styles from "./CharacterContext.module.css";
+import styles from "./ContextMenu.module.css";
 
 export type ContextMenuProps = {
     items: ContextMenuItem[];

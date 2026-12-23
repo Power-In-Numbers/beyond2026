@@ -12,6 +12,8 @@ import type { OpenContextMenu } from "./types/ContextMenu.tsx";
 import type { MenuState } from "./components/contextmenu/menustate.tsx";
 import { CustomTab } from "./components/customtabs/CustomTab.tsx";
 import { TabContent } from "./components/tabcontent/TabContent.tsx";
+
+import './components/tabcontent/tabcontent.css'
 function App() {
 	const itemClickHandler = (item: ContextMenuItem) => {
 		alert(item.caption);
@@ -72,10 +74,11 @@ function App() {
 						<Separator className={`separator separator-${orientation}`} />
 					)}
 					renderTab={(tab, props) => (
-						<CustomTab tab={tab} props={props} handleContext={handleContextMenu} />
+						<CustomTab  tab={tab} props={props} handleContext={handleContextMenu} />
 					)}
 					renderTabContent={(tab) => (
 						<div
+							style={{ overflow: "hidden" }}
 							key={tab.id}
 							className="tab-content"
 							onContextMenu={(e) => {
@@ -89,8 +92,8 @@ function App() {
 					)}
 					styles={{
 						split: { gap: 3 },
-						tabContent: { height: "100%" },
 					}}
+					style={{ overflow: "hidden" }}
 				/>
 				{createPortal(
 					menu && (

@@ -1,0 +1,13 @@
+.unformatted-li {
+  list-style-type: none;
+  justify-content: start;
+}
+
+/* commands tab */
+
+.imageAndTextListEntry {
+  height:64px;
+  text-align: left;
+  display:flex;
+  justify-content: left;
+}

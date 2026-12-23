@@ -1,0 +1,10 @@
+.tab-content {
+    width: auto;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.tab-panels [data-tab-content] {
+    height: 100% !important;
+}

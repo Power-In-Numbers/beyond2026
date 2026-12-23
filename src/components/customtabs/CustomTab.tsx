@@ -1,8 +1,7 @@
 import { TabCloseButton, type TabNode, type TabRenderProps } from "react-resizable-panels";
 import type { TabData } from "../../types/TabData";
 import type { OpenContextMenu } from "../../types/ContextMenu";
-
-
+import "./CustomTab.css";
 
 
 export function CustomTab({

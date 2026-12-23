@@ -1,6 +1,6 @@
 import type { OpenContextMenu } from "../../types/ContextMenu";
 
-function generateCommandsContent(handleContextMenu: OpenContextMenu) {
+export function generateCommandsContent(handleContextMenu: OpenContextMenu) {
 	const list_of_options = [
 		"Enter Checkbox OFF",
 		"Menu Buttons OFF",

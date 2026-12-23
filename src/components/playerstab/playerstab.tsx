@@ -1,6 +1,6 @@
 import type { OpenContextMenu } from "../../types/ContextMenu";
 
-function generatePlayerContent(handleContextMenu: OpenContextMenu) {
+export function generatePlayerContent(handleContextMenu: OpenContextMenu) {
 	const dud_list = [
 		{
 			"name": "maya",
