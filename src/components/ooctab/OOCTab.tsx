@@ -2,21 +2,37 @@ import { Group, Panel, Separator } from "react-resizable-panels";
 import type { OpenContextMenu } from "../../types/ContextMenu";
 import raw from '../../testing/foo.txt?raw';
 import './ooctab.css'
+import '../chatbox/chatbox.css'
 export function OOCTab(
 	handleContextMenu
- : {
-	handleContextMenu: OpenContextMenu
-}) {
+		: {
+			handleContextMenu: OpenContextMenu
+		}) {
 	return (
-		<Group orientation="horizontal">
-			<Panel />
+		<Group orientation="horizontal" className="OOCGROUP">
+			<Panel className="chatbox-container" style={{minHeight: "70%"}} minSize={"50"}>
+				<div className="chatbox" style={{ maxHeight: "75%", height: "auto" }}>
+					{raw}
+				</div>
+				<div className="OOCInputContainer">
+					<textarea name="ooc-input" className="OOCInput" />
+				</div>
+			</Panel>
 
-			<Separator />
+			<Separator className="panel-separator" style={{height: "88%"}} />
 
-			<Panel />
+			<Panel defaultSize="25%" minSize="15%">
+					<div className="message-panel">
+						<textarea
+							className="message-input"
+							placeholder="IC MESSAGE HERE"
+							autoCorrect="true" />
+						<button>Submit</button>
+					</div>
+				</Panel>
 		</Group>
 	);
-	
+
 }
 
 

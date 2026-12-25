@@ -1,4 +1,4 @@
-import { TabCloseButton, type TabNode, type TabRenderProps } from "react-resizable-panels";
+import { TabCloseButton, useParentGroup, useParentTabset, type TabNode, type TabRenderProps } from "react-resizable-panels";
 import type { TabData } from "../../types/TabData";
 import type { OpenContextMenu } from "../../types/ContextMenu";
 import "./CustomTab.css";
@@ -13,6 +13,11 @@ export function CustomTab({
 	props: TabRenderProps;
 	handleContext: OpenContextMenu;
 }) {
+	let par = useParentTabset()
+	let isOOC: boolean = tab["id"] === "OOC"
+	if(isOOC) {
+		console.log("yup")
+	}
 	return (
 		<div
 			{...props}
@@ -20,9 +25,10 @@ export function CustomTab({
 			style={{ ...props.style }}
 		>
 			<span>{tab.title}</span>
-			<TabCloseButton className="tab-close">
+			{isOOC ? <></> : <TabCloseButton className="tab-close">
 				x
-			</TabCloseButton>
+			</TabCloseButton>}
+			
 		</div>
 	);
 }

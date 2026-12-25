@@ -37,6 +37,11 @@ function App() {
 	) {
 		const target = event.target as HTMLElement;
 		const character = target.closest("[data-character-id]");
+		if(!tab) return
+		if(tab["id"] === "OOC") {
+			return
+		}
+
 		event.preventDefault();
 		/* swap with swith later */
 		if (character) {

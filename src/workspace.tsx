@@ -63,7 +63,8 @@ export const initialModel: WorkspaceModel<TabData> = {
 						type: "tabset",
 						id: "bottom",
 						size: 35,
-						
+						minHeight: "35vh",
+						maxHeight: "35vh",
 						tabs: [
 							{ 
 								id: "OOC",

@@ -38,7 +38,10 @@
   
 }
 
-
+[data-tab-id="OOC"] {
+  width:100%;
+  border-radius: 0;
+}
 
 @container (max-width: 187px) {
 	.sidebar-container .sidebar-button {
